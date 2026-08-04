@@ -20,6 +20,10 @@ The project was built to strengthen practical data engineering skills including 
 
 ---
 
+## Florida Housing Price Trend
+
+![Florida Median Listing Price Over Time](img/florida_median_listing_price.png)
+
 ## Project Architecture
 
 ```
@@ -93,10 +97,6 @@ Loaded the cleaned dataset into PostgreSQL using SQLAlchemy and pandas `to_sql()
 
 ---
 
-## Florida Housing Price Trend
-
-![Florida Median Listing Price Over Time](img/florida_median_listing_price.png)
-
 ## Project Structure
 
 ```
@@ -105,7 +105,9 @@ fred-housing-etl/
 ├── src/
 │   └── main.py
 │
-├── .env
+├── img/
+│   └── florida_median_listing_price.png
+│
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -115,24 +117,24 @@ fred-housing-etl/
 
 ## Future Improvements
 
-- Incremental loads instead of replacing the table
-- Logging
-- Exception handling
-- Automated scheduling using Dagster
-- Loading directly into Snowflake
-- Docker containerization
+• Exception handling
+• Logging
+• Incremental loads
+• Automated scheduling with Dagster
+• Loading directly into Snowflake
+• Docker containerization
 
 ---
 
 ## Skills Demonstrated
 
-- REST APIs
-- HTTP Requests
-- JSON Parsing
 - Python
+- REST APIs
+- JSON Parsing
 - Pandas
-- ETL Pipelines
-- Data Validation
-- PostgreSQL
 - SQLAlchemy
-- Environment Variables
+- PostgreSQL
+- ETL Development
+- Data Validation
+- HTTP Requests
+- Environment Variable Management

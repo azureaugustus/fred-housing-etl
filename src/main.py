@@ -13,13 +13,13 @@ API_KEY = os.getenv("FRED_API_KEY")
 
 url = "https://api.stlouisfed.org/fred/series/observations"
 
-params = {
+PARAMS = {
     "series_id": "MEDLISPRIFL",
     "api_key": API_KEY,
     "file_type": "json"
 }
 
-response = requests.get(url, params=params)
+response = requests.get(url, params=PARAMS, timeout=30)
 response.raise_for_status()
 
 data = response.json()
@@ -44,12 +44,13 @@ clean_df["median_listing_price"] = pd.to_numeric(clean_df["median_listing_price"
 # -----------------------------
 # VALIDATE
 # -----------------------------
-print(clean_df.isna().sum())
-print(f"Duplicate rows: {clean_df.duplicated().sum()}")
-print(clean_df["date"].min())
-print(clean_df["date"].max())
-print(clean_df["median_listing_price"].min())
-print(clean_df["median_listing_price"].max())
+assert clean_df["date"].notna().all(), "Missing or invalid dates detected"
+assert clean_df["median_listing_price"].notna().all(), "Missing or invalid prices detected"
+assert not clean_df.duplicated().any(), "Duplicate rows detected"
+assert (clean_df["median_listing_price"] > 0). all(), "Listing prices must be greater than zero"
+
+print(f"Validated {len(clean_df)} records from {clean_df["date"].min().date()} to {clean_df["date"].max().date()}")
+
 
 clean_df["series_id"] = "MEDLISPRIFL"
 clean_df["state"] = "Florida"
@@ -102,4 +103,4 @@ clean_df.to_sql(
     index=False
 )
 
-print("Data loaded successfully!")
+print("ETL pipeline completed successfully!")
